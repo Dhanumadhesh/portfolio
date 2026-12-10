@@ -1,0 +1,13 @@
+import { segmentSphereHit } from '../src/game/collision.js';
+let fail = 0;
+const ok = (n, c) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) fail++; };
+const C = { x: 0, y: 0, z: -100 };
+ok('direct hit', segmentSphereHit({x:0,y:0,z:-50},{x:0,y:0,z:-90},C,15) >= 0);
+ok('miss (offset 40)', segmentSphereHit({x:40,y:0,z:-50},{x:40,y:0,z:-150},C,15) < 0);
+ok('NO TUNNELING: 400-unit step across planet', segmentSphereHit({x:0,y:0,z:0},{x:0,y:0,z:-200},C,15) >= 0);
+ok('grazing inside radius', segmentSphereHit({x:14,y:0,z:-60},{x:14,y:0,z:-140},C,15) >= 0);
+ok('grazing outside radius', segmentSphereHit({x:16,y:0,z:-60},{x:16,y:0,z:-140},C,15) < 0);
+ok('stationary inside', segmentSphereHit({x:1,y:0,z:-100},{x:1,y:0,z:-100},C,15) >= 0);
+ok('stationary outside', segmentSphereHit({x:50,y:0,z:-100},{x:50,y:0,z:-100},C,15) < 0);
+ok('moving away', segmentSphereHit({x:0,y:0,z:-10},{x:0,y:0,z:50},C,15) < 0);
+process.exit(fail ? 1 : 0);
